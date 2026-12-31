@@ -1,0 +1,480 @@
+body.archivePage .hero {
+  display: none;
+}
+.archiveTitle {
+  margin: 30px 0 22px;
+}
+.archiveTitle h2 {
+  font-size: 29px;
+  line-height: 1.45;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.1px;
+  font-weight: 700;
+  color: var(--blue);
+}
+#overview {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+#how {
+  font-size: 13px;
+  color: var(--blue);
+}
+#missions,
+.inputs,
+.flags,
+#ranks,
+#pager > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#missions {
+  padding: 0 22px;
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
+  overflow: auto;
+}
+#missions button {
+  height: 62px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  padding: 3px 0 0;
+  font-weight: 600;
+}
+#missions button[aria-pressed="true"] {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+#missions b {
+  font:
+    600 12px "Segoe UI",
+    sans-serif;
+  background: #edf2f9;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+#missions button[aria-pressed="true"] b {
+  background: #e7f0ff;
+}
+#filters {
+  padding: 20px 22px 16px;
+}
+.inputs {
+  flex-wrap: wrap;
+}
+.inputs .search {
+  min-width: 225px;
+}
+.inputs select {
+  font-size: 13px;
+  padding: 0 8px;
+}
+#obsSrc {
+  max-width: 220px;
+}
+.hz,
+.flags label {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+  color: #465975;
+}
+.hz select {
+  font-weight: 600;
+  color: var(--blue);
+}
+.flags {
+  margin-top: 10px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.flags input {
+  width: auto;
+  accent-color: var(--blue);
+  margin: 0;
+}
+.flags label {
+  cursor: pointer;
+}
+.flags button,
+.oid {
+  background: none;
+  color: var(--blue);
+  height: auto;
+  font-size: 13px;
+  border: none;
+  padding: 4px 0;
+}
+.oid {
+  font:
+    600 13px/1.55 Consolas,
+    monospace;
+  padding: 0;
+}
+.oid:hover,
+.flags button:hover {
+  background: none;
+  text-decoration: underline;
+}
+#clearAll {
+  color: var(--muted);
+}
+#matrix {
+  margin-left: auto;
+  font-weight: 600;
+}
+#ranks {
+  border-top: 1px solid #edf1f6;
+  margin-top: 14px;
+  padding-top: 15px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#ranks button {
+  font-size: 13px;
+  height: 33px;
+  color: #55667f;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+#ranks button[aria-pressed="true"],
+#ranks button:hover {
+  background: #eff5ff;
+  border-color: #95b9ff;
+  color: #1555c0;
+}
+#ranks b {
+  font-weight: 600;
+}
+.g0 {
+  --tone: #078362;
+  --fill: #def8f0;
+}
+.g1 {
+  --tone: #235fbd;
+  --fill: #e9f1ff;
+}
+.g2 {
+  --tone: #a16608;
+  --fill: #fff3d8;
+}
+.g3 {
+  --tone: #64748a;
+  --fill: #edf0f6;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--fill);
+  color: var(--tone);
+  font:
+    600 12px/1.6 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  padding: 2px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+#ranks button:not(:first-child):before,
+.status:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--tone);
+  border-radius: 100%;
+}
+#obsTable td {
+  height: 64px;
+  font-size: 13px;
+}
+#obsTable td a {
+  color: #1c3659;
+  font-weight: 600;
+  font-size: 14px;
+}
+#obsTable td a:hover {
+  color: var(--blue);
+}
+#obsTable td small {
+  display: block;
+  max-width: 174px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #74859a;
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+#obsTable td:last-child small {
+  max-width: 145px;
+}
+#obsTable th,
+#obsTable td {
+  padding: 0 10px;
+}
+#obsTable tr > :first-child {
+  padding-left: 22px;
+}
+#obsTable tr > :last-child {
+  padding-right: 20px;
+}
+.mission {
+  font-weight: 600;
+  font-size: 13px;
+}
+.m0 {
+  color: #186597;
+}
+.m1 {
+  color: #6d49b7;
+}
+.m2 {
+  color: #b55c12;
+}
+.m3 {
+  color: #0b796e;
+}
+#pager {
+  padding: 14px 22px;
+  color: var(--muted);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+#pager button {
+  height: 32px;
+}
+.obsbox {
+  display: block;
+  position: relative;
+  background: #f1f6ff;
+  border: 1px solid #d6e4fc;
+  border-radius: 10px;
+  margin: 18px 0;
+  padding: 14px 32px 14px 16px;
+  color: #194eab;
+  font-size: 13px;
+}
+.obsbox:hover {
+  border-color: #7baaff;
+  text-decoration: none;
+}
+.obsbox b {
+  font-size: 15px;
+}
+.obsbox b span {
+  margin-left: 8px;
+  font-weight: 400;
+  font-size: 13px;
+  color: #536d93;
+}
+.obsbox div {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.obsbox i {
+  font-style: normal;
+  font-size: 28px;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.matrix td,
+.matrix th {
+  padding: 4px 6px;
+  font-size: 13px;
+  height: 39px;
+}
+.matrix .oid {
+  font-family: inherit;
+}
+.guide p {
+  line-height: 1.8;
+}
+@media (max-width: 1024px) {
+  nav {
+    gap: 15px;
+  }
+  .top {
+    gap: 3%;
+  }
+  #missions {
+    gap: 20px;
+  }
+  .inputs {
+    gap: 8px;
+  }
+  .inputs .search {
+    flex-basis: 100%;
+  }
+  #obsSave {
+    margin-left: auto;
+  }
+}
+@media (max-width: 800px) {
+  .top {
+    gap: 2%;
+  }
+  nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 720px) {
+  nav {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .archiveTitle {
+    margin: 17px 0;
+  }
+  .archiveTitle h2 {
+    font-size: 22px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  #overview {
+    font-size: 12px;
+  }
+  #how {
+    font-size: 12px;
+    padding: 0 8px;
+    height: 32px;
+  }
+  #missions {
+    padding: 0 10px;
+    gap: 18px;
+  }
+  #missions button {
+    font-size: 12px;
+    height: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #missions b {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+  #filters {
+    padding: 12px;
+  }
+  .inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .inputs .search {
+    grid-column: span 2;
+    min-width: 0;
+  }
+  .inputs select,
+  #obsSave {
+    font-size: 12px;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    padding: 0 3px;
+  }
+  #obsSrc {
+    max-width: 100%;
+    width: 100%;
+  }
+  .hz {
+    font-size: 11px;
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .flags {
+    gap: 7px 12px;
+  }
+  .flags label,
+  .flags button {
+    font-size: 12px;
+  }
+  .flags button svg {
+    display: none;
+  }
+  #ranks {
+    gap: 5px;
+  }
+  #ranks button {
+    font-size: 11px;
+    padding: 0 7px;
+    gap: 4px;
+    height: 29px;
+  }
+  #pager {
+    padding: 12px;
+  }
+  #pager > div {
+    gap: 6px;
+  }
+  #pager button {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  #obsTable td:first-child,
+  #obsTable th:first-child {
+    padding-left: 12px;
+  }
+  #obsTable td a {
+    font-size: 13px;
+  }
+  #obsTable td small {
+    max-width: 125px;
+  }
+  .obsbox b span {
+    display: block;
+    margin: 3px 0;
+  }
+  .obsbox div {
+    gap: 5px 13px;
+  }
+}
+
+.mobileGrade {
+  display: none;
+}
+@media (max-width: 720px) {
+  .archiveTitle {
+    position: relative;
+    display: block;
+  }
+  #how {
+    position: absolute;
+    top: 1px;
+    right: 0;
+  }
+  #overview {
+    font-size: 11px;
+  }
+  .mobileGrade {
+    display: block;
+    margin-top: 3px;
+  }
+  .mobileGrade .status {
+    font-size: 10px;
+  }
+  #obsTable tr td:first-child small {
+    display: none;
+  }
+  #missions {
+    justify-content: space-between;
+    gap: 9px;
+  }
+  #missions button {
+    font-size: 11px;
+  }
+}

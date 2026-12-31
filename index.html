@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UCXB Atlas · 超致密 X 射线双星星表</title>
+    <meta
+      name="description"
+      content="浏览 UltraCompCAT 2.0 中文镜像，检索超致密 X 射线双星的坐标、轨道周期、自转频率和文献。"
+    />
+    <link rel="icon" href="orbit.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="archive.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="#catalog"
+          ><img src="orbit.svg" width="36" height="36" alt="" />UCXB
+          <span>Atlas</span></a
+        >
+        <nav>
+          <a href="#catalog">星表浏览</a><a href="#archive">观测档案</a
+          ><a href="#sky">银道分布</a><a href="#refs">参考文献</a
+          ><a href="#about">关于星表</a>
+        </nav>
+        <a
+          class="original"
+          target="_blank"
+          rel="noopener"
+          href="https://research.iac.es/proyecto/compactos/UltraCompCAT/"
+          >原始星表 <i data-icon="external"></i
+        ></a>
+      </div>
+    </header>
+    <section class="hero">
+      <div class="wrap intro">
+        <div class="kicker"><b></b> ULTRACOMPCAT 2.0 <em></em> 中文镜像</div>
+        <h1>超致密 X 射线双星星表</h1>
+        <p>Ultra-compact X-ray Binaries and Short-period LMXBs</p>
+        <div class="stats">
+          <span><strong>52</strong>收录源</span
+          ><span><strong>20</strong>已确认 UCXB</span
+          ><span><strong>28</strong>候选 UCXB</span
+          ><span><strong>12</strong>AMXP</span>
+        </div>
+      </div>
+    </section>
+    <main class="wrap">
+      <section id="archivePanel" hidden></section>
+      <section id="explore">
+        <div class="row heading">
+          <h2 id="viewTitle">源目录</h2>
+          <span class="date"
+            ><i data-icon="calendar"></i> 原站更新于 2026-07-17</span
+          >
+        </div>
+        <div class="panel">
+          <div class="row tabsrow">
+            <div class="tabs" id="tabs"></div>
+            <button id="reset"><i data-icon="reset"></i>重置筛选</button>
+          </div>
+          <div class="tools">
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input
+                id="query"
+                type="search"
+                placeholder="搜索源名、别名或星团…"
+                aria-label="搜索源名、别名或星团"
+            /></label>
+            <select id="acc" aria-label="吸积天体">
+              <option value="">全部吸积天体</option>
+              <option value="NS">中子星 NS（含 AMXP）</option>
+              <option value="NS?">疑似中子星 NS?</option>
+              <option value="—">未确定</option>
+            </select>
+            <select id="activity" aria-label="活动类型">
+              <option value="">全部活动类型</option>
+              <option value="persistent">持续源（含准持续）</option>
+              <option value="transient">暂现源（含长爆发）</option>
+            </select>
+            <button
+              id="amxp"
+              aria-pressed="false"
+              title="只显示星表标明的吸积毫秒 X 射线脉冲星"
+            >
+              <i data-icon="pulse"></i>仅 AMXP
+            </button>
+            <button id="cols"><i data-icon="columns"></i>显示列</button>
+            <button id="save" class="primary">
+              <i data-icon="download"></i>导出数据
+            </button>
+          </div>
+          <div id="map" hidden></div>
+          <div class="scroll">
+            <table>
+              <thead id="head"></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="row bottom">
+            <span id="total" aria-live="polite"></span
+            ><button id="up">回到顶部 ↑</button>
+          </div>
+        </div>
+        <p class="fine">
+          “—” 表示原表未列出该值。自转频率仅取自 AMXP
+          字段，未标注不代表没有脉冲。点击源名查看参数、备注及文献。
+        </p>
+      </section>
+      <section id="refs" hidden>
+        <div class="row heading">
+          <h2>参考文献</h2>
+          <span id="refcount"></span>
+        </div>
+        <div class="panel">
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              id="refquery"
+              type="search"
+              placeholder="搜索作者、标题、年份或文献编号…"
+              aria-label="检索文献"
+          /></label>
+          <div id="bibliography"></div>
+        </div>
+      </section>
+      <section id="about" hidden>
+        <div class="heading"><h2>关于星表</h2></div>
+        <article class="panel prose">
+          <h3>数据范围</h3>
+          <p>
+            UCXB Atlas 是独立制作的非官方中文镜像。数据取自
+            <a
+              href="https://research.iac.es/proyecto/compactos/UltraCompCAT/sources.html"
+              >IAC · UltraCompCAT 2.0</a
+            >，原站标注最后更新于 2026 年 7 月 17 日。本地快照由 20 个已确认
+            UCXB、28 个候选 UCXB 和 4 个短周期低质量 X 射线双星组成。12 个 AMXP
+            与这些类别有重叠。
+          </p>
+          <h3>如何使用</h3>
+          <p>
+            点击列标题排序，点击源名查阅原始参数和文献。详情页网址可分享。CSV
+            导出当前筛选结果的全部概览字段，JSON
+            另含详细参数、文献索引与摘要。网页显示的坐标采用
+            ICRS，银道图采用原表的银经与银纬。轨道周期以分钟计，AMXP
+            频率为星表近似值，精密定时请查阅对应观测的星历。
+          </p>
+          <p>
+            本镜像保留原来的分类、数值精度、限定符与不确定度。轨道周期后的第二个数若原站未标明符号，详情页称为“原表附值”，其含义和置信水平请核对论文。中文观测摘要由本站整理。星表未列的数值不等于零。暴发振荡、准周期振荡与持续相干自转脉冲需分别判断。首页双星图为示意图。查找图、Aladin
+            天区与论文通过外部链接访问。
+          </p>
+          <h3>引用与署名</h3>
+          <p>
+            使用这些数据发表研究时，请按<a
+              href="https://research.iac.es/proyecto/compactos/UltraCompCAT/about.html"
+              >原站要求</a
+            >引用
+            <a
+              href="https://ui.adsabs.harvard.edu/abs/2023A%26A...677A.186A/abstract"
+              >Armas Padilla et al. (2023), A&amp;A, 677, A186</a
+            >，并核对各参数的原始测量文献。
+          </p>
+          <p>
+            原星表 © 2022–2026 Montserrat Armas Padilla。本站前端代码以 MIT
+            许可开放，数据和第三方内容保留各自权利。本站与 IAC
+            及原星表作者无隶属关系。快照不自动同步。
+          </p>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <span>UCXB Atlas &nbsp; / &nbsp; 非官方研究镜像</span
+        ><a href="#about">UltraCompCAT · Armas Padilla et al. (2023)</a>
+      </div>
+    </footer>
+    <dialog id="modal" aria-labelledby="title">
+      <div class="row bar">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <noscript>请启用 JavaScript 浏览本地星表。</noscript>
+    <script src="data.js"></script>
+    <script src="observations.js"></script>
+    <script src="timing.js"></script>
+    <script src="archive.js"></script>
+    <script src="atlas.js"></script>
+  </body>
+</html>
